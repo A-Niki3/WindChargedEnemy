@@ -3,6 +3,12 @@
   "wce.configuration.enabled.tooltip": "デフォルト設定：[オン]",
   "wce.configuration.easter": "イースターモードの有効化",
   "wce.configuration.easter.tooltip": "デフォルト設定：[オフ]",
+  "wce.configuration.easter_chance": "イースターモードの発生確率",
+  "wce.configuration.easter_chance.tooltip": "デフォルト設定: [20]",
   "wce.configuration.default_chance": "デフォルト発生確率",
-  "wce.configuration.default_chance.tooltip": "デフォルト設定: [50]"
+  "wce.configuration.default_chance.tooltip": "デフォルト設定: [50]",
+  "wce.configuration.pvp": "PvPモードの有効化",
+  "wce.configuration.pvp.tooltip": "デフォルト設定: [オフ]",
+  "wce.configuration.pvp_chance": "PvPモードの発生確率",
+  "wce.configuration.pvp_chance.tooltip": "デフォルト設定: [0]"
 }
