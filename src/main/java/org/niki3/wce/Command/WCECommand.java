@@ -7,50 +7,48 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.niki3.wce.Config.CommonConfig;
 
 public class WCECommand {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event){
         event.getDispatcher().register(
                 Commands.literal("wce")
-                        .then(Commands.literal("test")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                            .executes(context -> {
-                                context.getSource().sendSuccess(
-                                        () -> Component.literal("WCE Test Command"),
-                                        false
-                                );
-                                return Command.SINGLE_SUCCESS;
-                            })
-                        )
-                        .then(Commands.literal("testBoolean")
-                                .then(Commands.argument("value", BoolArgumentType.bool())
-                                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                        .executes(context -> {
-                                            boolean value = BoolArgumentType.getBool(context, "value");
+                        .then(Commands.literal("config")
+                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .then(Commands.literal("enabled")
+                                        .then(Commands.argument("enable", BoolArgumentType.bool())
+                                                .executes(ctx -> {
+                                                    boolean enable = BoolArgumentType.getBool(ctx, "enable");
 
-                                            context.getSource().sendSuccess(
-                                                    () -> Component.literal("Boolean: " + value),
-                                                    false
-                                            );
+                                                    CommonConfig.ENABLED.set(enable);
+                                                    CommonConfig.SPEC.save();
 
-                                            return Command.SINGLE_SUCCESS;
-                                        })
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("enabled: " + enable),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
                                 )
-                        )
-                        .then(Commands.literal("testInt")
-                                .then(Commands.argument("value", IntegerArgumentType.integer(0,100))
-                                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                        .executes(context -> {
-                                            int value = IntegerArgumentType.getInteger(context, "value");
+                                .then(Commands.literal("defaultChance")
+                                        .then(Commands.argument("defaultChance", IntegerArgumentType.integer(0,100))
+                                                .executes(ctx -> {
+                                                    int defaultChance = IntegerArgumentType.getInteger(ctx,"defaultChance");
 
-                                            context.getSource().sendSuccess(
-                                                    () -> Component.literal("Integer: " + value),
-                                                    false
-                                            );
+                                                    CommonConfig.DEFAULT_CHANCE.set(defaultChance);
+                                                    CommonConfig.SPEC.save();
 
-                                            return Command.SINGLE_SUCCESS;
-                                        })
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("defaultChance: " + defaultChance),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
                                 )
                         )
         );
