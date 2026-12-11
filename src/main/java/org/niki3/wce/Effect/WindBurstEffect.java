@@ -24,6 +24,15 @@ public class WindBurstEffect {
         charge.detonate();
     }
 
+    public static void spawn(Player player, ServerLevel level, double X_OFFSET, double Y_OFFSET, double Z_OFFSET){
+        double x = player.getX() + X_OFFSET;
+        double y = player.getY() + Y_OFFSET;
+        double z = player.getZ() + Z_OFFSET;
+
+        InstantWindCharge charge = new InstantWindCharge(player, level, x, y, z);
+        charge.detonate();
+    }
+
     private static class InstantWindCharge extends WindCharge{
 
         public InstantWindCharge(Player player, Level level, double x, double y, double z) {
