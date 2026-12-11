@@ -50,6 +50,74 @@ public class WCECommand {
                                                 })
                                         )
                                 )
+                                .then(Commands.literal("pvp")
+                                        .then(Commands.argument("pvp", BoolArgumentType.bool())
+                                                .executes(ctx -> {
+                                                    boolean pvp = BoolArgumentType.getBool(ctx, "pvp");
+
+                                                    CommonConfig.PVP.set(pvp);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("pvp: " + pvp),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("pvpChance")
+                                        .then(Commands.argument("pvpChance", IntegerArgumentType.integer(0,100))
+                                                .executes(ctx -> {
+                                                    int pvpChance = IntegerArgumentType.getInteger(ctx,"pvp");
+
+                                                    CommonConfig.PVP_CHANCE.set(pvpChance);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("pvpChance: " + pvpChance),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("easter")
+                                        .then(Commands.argument("easter", BoolArgumentType.bool())
+                                                .executes(ctx -> {
+                                                    boolean easter = BoolArgumentType.getBool(ctx, "easter");
+
+                                                    CommonConfig.EASTER.set(easter);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("easter: " + easter),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("easterChance")
+                                        .then(Commands.argument("easterChance", IntegerArgumentType.integer(0,100))
+                                                .executes(ctx -> {
+                                                    int easterChance = IntegerArgumentType.getInteger(ctx,"easterChance");
+
+                                                    CommonConfig.EASTER_CHANCE.set(easterChance);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("easterChance: " + easterChance),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
                         )
         );
     }
