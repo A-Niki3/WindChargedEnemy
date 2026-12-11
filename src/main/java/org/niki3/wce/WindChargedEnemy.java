@@ -4,6 +4,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import org.niki3.wce.Command.WCECommand;
 import org.niki3.wce.Config.CommonConfig;
 import org.niki3.wce.Event.PlayerDamageHandler;
+import org.niki3.wce.Event.PlayerJumpHandler;
 import org.niki3.wce.Event.PlayerPvPDamageHandler;
 import org.slf4j.Logger;
 
@@ -34,6 +35,7 @@ public class WindChargedEnemy {
         NeoForge.EVENT_BUS.register(new PlayerDamageHandler());
         NeoForge.EVENT_BUS.register(new PlayerPvPDamageHandler());
         NeoForge.EVENT_BUS.register(new WCECommand());
+        NeoForge.EVENT_BUS.register(new PlayerJumpHandler());
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, MODID + "/common.toml");
         createEntityConfigDirectory();
     }
