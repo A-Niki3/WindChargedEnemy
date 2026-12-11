@@ -39,7 +39,7 @@ public class CommonConfig {
             BUILDER
                     .comment("イースターモードの発生確率")
                     .translation("wce.configuration.easter_chance")
-                    .defineInRange("easterChance",20,0,100);
+                    .defineInRange("easterChance",66,0,100);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

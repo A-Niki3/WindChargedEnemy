@@ -4,7 +4,7 @@
   "wce.configuration.easter": "Enable EasterMode",
   "wce.configuration.easter.tooltip": "Default：[Disable]",
   "wce.configuration.easter_chance": "Easter Chance",
-  "wce.configuration.easter_chance.tooltip": "Default: [20]",
+  "wce.configuration.easter_chance.tooltip": "Default: [66]",
   "wce.configuration.default_chance": "Default Chance",
   "wce.configuration.default_chance.tooltip": "Default: [50]",
   "wce.configuration.pvp": "Enable PvPMode",
