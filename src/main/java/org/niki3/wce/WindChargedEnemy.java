@@ -3,6 +3,8 @@ package org.niki3.wce;
 import net.neoforged.fml.loading.FMLPaths;
 import org.niki3.wce.Command.WCECommand;
 import org.niki3.wce.Config.CommonConfig;
+import org.niki3.wce.Damage.WCEDamageTypeGen;
+import org.niki3.wce.Damage.WCEDamageTypeTagsGen;
 import org.niki3.wce.Event.PlayerDamageHandler;
 import org.niki3.wce.Event.PlayerJumpHandler;
 import org.niki3.wce.Event.PlayerPvPDamageHandler;
@@ -31,6 +33,8 @@ public class WindChargedEnemy {
 
     public WindChargedEnemy(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(WCEDamageTypeGen::gatherData);
+        modEventBus.addListener(WCEDamageTypeTagsGen::gatherData);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(new PlayerDamageHandler());
         NeoForge.EVENT_BUS.register(new PlayerPvPDamageHandler());

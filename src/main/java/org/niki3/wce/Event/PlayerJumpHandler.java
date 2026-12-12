@@ -2,12 +2,14 @@ package org.niki3.wce.Event;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.niki3.wce.Config.CommonConfig;
+import org.niki3.wce.Damage.WCEDamageSource;
 import org.niki3.wce.Effect.WindBurstEffect;
 
 import java.util.HashMap;
@@ -37,7 +39,7 @@ public class PlayerJumpHandler {
         WindBurstEffect.spawn(player, serverLevel, 0D, 0.5D, 0D);
 
         if(EASTER_DELAY <= 0){
-            player.kill(serverLevel);
+            killPlayer(player, serverLevel);
         }else{
             pendingDeath.put(player.getUUID(), EASTER_DELAY);
         }
@@ -49,7 +51,7 @@ public class PlayerJumpHandler {
 
         MinecraftServer server = event.getServer();
 
-        pendingDeath.replaceAll((uuid, ticks) -> ticks - 1);
+        pendingDeath.replaceAll((_, ticks) -> ticks - 1);
 
         pendingDeath.entrySet().removeIf(entry -> {
             if(entry.getValue() > 0) return false;
@@ -59,10 +61,19 @@ public class PlayerJumpHandler {
             ServerLevel serverLevel = (ServerLevel) Objects.requireNonNull(player).level();
 
             if(player.isAlive()){
-                player.kill(serverLevel);
+                killPlayer(player, serverLevel);
             }
 
             return true;
         });
+    }
+
+    private void killPlayer(Player player, ServerLevel level){
+        DamageSource source = WCEDamageSource.create(level);
+        player.hurtServer(
+                level,
+                source,
+                Float.MAX_VALUE
+        );
     }
 }

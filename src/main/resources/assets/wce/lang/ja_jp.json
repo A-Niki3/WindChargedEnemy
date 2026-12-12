@@ -10,5 +10,13 @@
   "wce.configuration.pvp": "PvPモードの有効化",
   "wce.configuration.pvp.tooltip": "デフォルト設定: [オフ]",
   "wce.configuration.pvp_chance": "PvPモードの発生確率",
-  "wce.configuration.pvp_chance.tooltip": "デフォルト設定: [0]"
+  "wce.configuration.pvp_chance.tooltip": "デフォルト設定: [0]",
+  "death.attack.easter_01": "%1$sは運命に見放された",
+  "death.attack.easter_02": "%1$sは世界の規則に反した",
+  "death.attack.easter_03": "%1$sは跳ね上がる気持ちを抑えきれなかった",
+  "death.attack.easter_04": "%1$sは浮足立っていた",
+  "death.attack.easter_05": "%1$sは空に憧れた",
+  "death.attack.easter_06": "%1$sは調子があまりに良すぎた",
+  "death.attack.easter_07": "%1$sは人生の跳躍に失敗した",
+  "death.attack.easter_08": "%1$sは汚い花火になった"
 }

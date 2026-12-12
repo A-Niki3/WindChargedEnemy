@@ -10,5 +10,13 @@
   "wce.configuration.pvp": "Enable PvPMode",
   "wce.configuration.pvp.tooltip": "Default: [Disable]",
   "wce.configuration.pvp_chance": "PvP Chance",
-  "wce.configuration.pvp_chance.tooltip": "Default: [0]"
+  "wce.configuration.pvp_chance.tooltip": "Default: [0]",
+  "death.attack.easter_01": "%1$s was abandoned by fate",
+  "death.attack.easter_02": "%1$s defied the laws of the world",
+  "death.attack.easter_03": "%1$s couldn't suppress the urge to jump",
+  "death.attack.easter_04": "%1$s was getting ahead of themselves",
+  "death.attack.easter_05": "%1$s longed for the sky",
+  "death.attack.easter_06": "%1$s was having far too good a time",
+  "death.attack.easter_07": "%1$s failed to make the leap of a lifetime",
+  "death.attack.easter_08": "%1$s became a beautiful firework"
 }
