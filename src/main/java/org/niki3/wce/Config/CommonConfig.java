@@ -41,5 +41,11 @@ public class CommonConfig {
                     .translation("wce.configuration.easter_chance")
                     .defineInRange("easterChance",66,0,100);
 
+    public static final ModConfigSpec.IntValue LAUNCH_RAG =
+            BUILDER
+                    .comment("イースターモードの発射ラグ")
+                    .translation("wce.configuration.launch_rag")
+                    .defineInRange("launch",20, 0, 20);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

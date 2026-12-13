@@ -11,6 +11,8 @@
   "wce.configuration.pvp.tooltip": "デフォルト設定: [オフ]",
   "wce.configuration.pvp_chance": "PvPモードの発生確率",
   "wce.configuration.pvp_chance.tooltip": "デフォルト設定: [0]",
+  "wce.configuration.launch_rag": "イースターモードのラグ",
+  "wce.configuration.launch_rag.tooltip": "デフォルト設定: [20]",
   "death.attack.easter_01": "%1$sは運命に見放された",
   "death.attack.easter_02": "%1$sは世界の規則に反した",
   "death.attack.easter_03": "%1$sは跳ね上がる気持ちを抑えきれなかった",

@@ -11,6 +11,8 @@
   "wce.configuration.pvp.tooltip": "Default: [Disable]",
   "wce.configuration.pvp_chance": "PvP Chance",
   "wce.configuration.pvp_chance.tooltip": "Default: [0]",
+  "wce.configuration.launch_rag": "EasterMode Lunch Rag",
+  "wce.configuration.launch_rag.tooltip": "Default: [20]",
   "death.attack.easter_01": "%1$s was abandoned by fate",
   "death.attack.easter_02": "%1$s defied the laws of the world",
   "death.attack.easter_03": "%1$s couldn't suppress the urge to jump",

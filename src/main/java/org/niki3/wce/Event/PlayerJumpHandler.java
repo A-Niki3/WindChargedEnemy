@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public class PlayerJumpHandler {
     // 死亡までのタイムラグ(tick) ※configから値取得する場合削除、0~20がベスト
-    private static final int EASTER_DELAY = 20;
+    //private static final int EASTER_DELAY = 20;
 
     private final Map<UUID, Integer> pendingDeath = new HashMap<>();
 
@@ -38,10 +38,10 @@ public class PlayerJumpHandler {
 
         WindBurstEffect.spawn(player, serverLevel, 0D, 0.5D, 0D);
 
-        if(EASTER_DELAY <= 0){
+        if(CommonConfig.LAUNCH_RAG.getAsInt() <= 0){
             killPlayer(player, serverLevel);
         }else{
-            pendingDeath.put(player.getUUID(), EASTER_DELAY);
+            pendingDeath.put(player.getUUID(), CommonConfig.LAUNCH_RAG.getAsInt());
         }
     }
 

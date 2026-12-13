@@ -118,6 +118,23 @@ public class WCECommand {
                                                 })
                                         )
                                 )
+                                .then(Commands.literal("launchRag")
+                                        .then(Commands.argument("launchRag", IntegerArgumentType.integer(0,20))
+                                                .executes(ctx -> {
+                                                    int launchRag = IntegerArgumentType.getInteger(ctx,"launchRag");
+
+                                                    CommonConfig.LAUNCH_RAG.set(launchRag);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("launchRag: " + launchRag),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
                         )
         );
     }
