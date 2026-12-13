@@ -135,6 +135,23 @@ public class WCECommand {
                                                 })
                                         )
                                 )
+                                .then(Commands.literal("hardCraft")
+                                        .then(Commands.argument("hardCraft", BoolArgumentType.bool())
+                                                .executes(ctx -> {
+                                                    boolean hardCraft = BoolArgumentType.getBool(ctx,"hardCraft");
+
+                                                    CommonConfig.HARD_CRAFT.set(hardCraft);
+                                                    CommonConfig.SPEC.save();
+
+                                                    ctx.getSource().sendSuccess(
+                                                            () -> Component.literal("hardCraft: " + hardCraft),
+                                                            false
+                                                    );
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
                         )
         );
     }

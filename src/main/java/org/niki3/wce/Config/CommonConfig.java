@@ -47,5 +47,11 @@ public class CommonConfig {
                     .translation("wce.configuration.launch_rag")
                     .defineInRange("launch",20, 0, 20);
 
+    public static final ModConfigSpec.BooleanValue HARD_CRAFT =
+            BUILDER
+                    .comment("イースターモードの難易度アップ項目")
+                    .translation("wce.configuration.hard_craft")
+                    .define("disabled", false);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }
