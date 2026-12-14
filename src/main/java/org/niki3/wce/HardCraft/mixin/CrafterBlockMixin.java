@@ -34,7 +34,7 @@ public abstract class CrafterBlockMixin {
             BlockPos pos,
             CallbackInfo ci
     ){
-        if(!CommonConfig.HARD_CRAFT.get()) return;
+        if(!(CommonConfig.EASTER.get() && CommonConfig.HARD_CRAFT.get())) return;
         //WindChargedEnemy.LOGGER.info("dispenseFrom発動");
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -56,7 +56,7 @@ public abstract class CrafterBlockMixin {
             level.levelEvent(1050, pos, 0);
             ci.cancel();
 
-            WindChargedEnemy.LOGGER.info("クラフト禁止を実行しました: Item = {}",result.getItem());
+            //WindChargedEnemy.LOGGER.info("クラフト禁止を実行しました: Item = {}",result.getItem());
         }
     }
 }

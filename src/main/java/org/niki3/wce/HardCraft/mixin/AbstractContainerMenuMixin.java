@@ -1,10 +1,7 @@
 package org.niki3.wce.HardCraft.mixin;
 
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.ResultSlot;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.*;
 import org.niki3.wce.Config.CommonConfig;
 import org.niki3.wce.HardCraft.HardCraftItemManager;
 import org.niki3.wce.WindChargedEnemy;
@@ -27,14 +24,18 @@ public class AbstractContainerMenuMixin {
             Player player,
             CallbackInfo ci
     ){
-        if(!CommonConfig.HARD_CRAFT.get()) return;
+        if(!(CommonConfig.EASTER.get() && CommonConfig.HARD_CRAFT.get())) return;
 
         AbstractContainerMenu menu = (AbstractContainerMenu) (Object) this;
         if(slotIndex < 0 || slotIndex >= menu.slots.size()) return;
 
         Slot slot = menu.slots.get(slotIndex);
 
-        if(!(slot instanceof ResultSlot)) return;
+        boolean isResultSlot =
+                slot instanceof ResultSlot
+                ||(menu instanceof StonecutterMenu && slotIndex == StonecutterMenu.RESULT_SLOT);
+
+        if(!isResultSlot) return;
 
         boolean targetOperation =
                 (containerInput == ContainerInput.PICKUP || containerInput == ContainerInput.QUICK_MOVE)
@@ -46,7 +47,7 @@ public class AbstractContainerMenuMixin {
 
         if(HardCraftItemManager.isBlocked(slot.getItem())){
             ci.cancel();
-            WindChargedEnemy.LOGGER.info("Craft Canceled: {}",slot.getItem());
+            //WindChargedEnemy.LOGGER.info("Craft Canceled: {}",slot.getItem());
         }
     }
 }
