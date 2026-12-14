@@ -3,7 +3,8 @@
   "package": "org.niki3.wce.HardCraft.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "CrafterBlockMixin"
+    "CrafterBlockMixin",
+    "AbstractContainerMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
